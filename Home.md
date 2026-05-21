@@ -1,1 +1,57 @@
-Welcome to the BLXCode wiki!
+# BLXCode Documentation
+
+Welcome to the BLXCode docs. User guides explain how to run and use the app; developer guides explain how to build, extend, and contribute.
+
+**Published copy:** [GitHub Wiki](https://github.com/Bitslix/BLXCode/wiki) (auto-synced from this folder on pushes to `main` that touch `docs/**`). Edit documentation here in the repository, not in the wiki web UI.
+
+## Doc map
+
+**Start here:** [Getting Started](User-Getting-Started) → [Workspaces](User-Workspaces) → [Agent Harness](User-Agent-Harness)
+
+| Topic | Guide |
+|-------|--------|
+| Workbench, terminals, sidebar, handoff | [Workspaces](User-Workspaces) |
+| Memory, learnings, graph, categories | [Memory And Tasks](User-Memory-And-Tasks) |
+| Markdown plans and plan-linked tasks | [Plans](User-Plans) |
+| Workspace rules and skills | [Rules And Skills](User-Rules-And-Skills) |
+| Core skills, shell/git/web tools | [Agent Harness](User-Agent-Harness) |
+| Coordinated subagents (scout/review/security) | [Subagents](User-Subagents) |
+| Tmux vs legacy shortcuts, notifications | [Keyboard Shortcuts](User-Keyboard-Shortcuts) |
+| Image generation mode | [Image Mode](User-Image) |
+| Providers, API keys, context, hooks | [Agent Providers](User-Agent-Providers) |
+| Voice STT/TTS | [Voice](User-Voice) |
+| UI language and EULA | [UI Language](User-Language) |
+| Build from source | [Building](User-Building) |
+| Common issues | [Troubleshooting](User-Troubleshooting) |
+
+## User docs
+
+- [Getting Started](User-Getting-Started) — prerequisites, run BLXCode, first workspace, where data lives.
+- [Workspaces](User-Workspaces) — creation, terminal grids, sidebar explorer, Git graph, handoff, persistence.
+- [Memory And Tasks](User-Memory-And-Tasks) — Memory panel (Files, Graph, Search), dynamic categories, tasks, agent memory tools.
+- [Plans](User-Plans) — `.agents/plans/`, Kanban board, task syntax, Plans panel, agent tools.
+- [Rules And Skills](User-Rules-And-Skills) — expandable rule/skill cards, core vs user skills, install dialog.
+- [Agent Harness](User-Agent-Harness) — core skills, slim prompt, environment/shell/git/web, web API keys.
+- [Subagents](User-Subagents) — parallel runs, roles, timeline, tool groups, limits.
+- [Keyboard Shortcuts](User-Keyboard-Shortcuts) — tmux prefix vs legacy chords, notification toasts.
+- [Image Mode](User-Image) — generate images from the agent panel, settings, limits, persistence.
+- [Agent Providers](User-Agent-Providers) — OpenRouter, Anthropic, OpenAI-compatible, context, hooks.
+- [Voice](User-Voice) — STT, TTS, microphone, push-to-talk.
+- [UI Language](User-Language) — locales, language picker, EULA localization.
+- [Building](User-Building) — Linux, macOS, Windows release builds.
+- [Troubleshooting](User-Troubleshooting) — startup, build, browser, keyring, terminal issues.
+
+## Developer docs
+
+- [Setup](Developer-Setup) — local environment and verification commands.
+- [Architecture](Developer-Architecture) — frontend/backend split, agent, memory, plans, handoff, diagrams.
+- [Agent Harness](Developer-Agent-Harness) — core skills, tool dispatch, web settings, extension guide.
+- [Subagents](Developer-Subagents) — `subagents.run`, runner, protocol, tool groups, new roles.
+- [Tauri IPC](Developer-Tauri-Ipc) — command registration, wrappers, command groups.
+- [Voice Architecture](Developer-Voice) — STT/TTS modules and flows.
+- [Internationalization](Developer-I18n) — locales, EULA content, translation workflow.
+- [Contributing](Developer-Contributing) — code style, rules, testing, pull request checklist.
+
+## Project principles
+
+BLXCode is a local-first desktop workbench. Workspaces, terminals, memory, plans, tasks, and agent context stay close together without hiding where data lives on disk. When behavior changes, update the docs beside the code so users and contributors can move forward without reverse-engineering the app.
