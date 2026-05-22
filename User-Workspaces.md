@@ -49,22 +49,6 @@ Each workspace has a top-level terminal grid. Preset counts map to balanced grid
 
 Individual terminal slots can also keep split-pane state. BLXCode persists pane IDs, split axis, and terminal layout so the workbench can restore the surface after restart.
 
-### Reorder and transfer (drag & drop)
-
-Each slot’s titlebar includes a **grip handle** (vertical dots). Drag from the handle — not from the terminal body — to avoid fighting text selection.
-
-| Action | How |
-|--------|-----|
-| **Reorder within a workspace** | Drop the slot onto another slot in the same grid. BLXCode **inserts** at the drop position (slots shift; no swap). |
-| **Move to another workspace** | Drop onto a **sidebar workspace row**. The slot is appended at the end of that workspace’s grid; BLXCode switches to that workspace. |
-| **Move to end (same workspace)** | Drop onto the **same** sidebar row to send the slot to the last grid position. |
-
-Cross-workspace moves **keep the running shell** (PTY session survives; xterm remounts and replays recent output). Agent session resume data and unread notification keys migrate with the slot. Moves are **blocked** when the source workspace would have zero terminals left, or when the target already has **16** slots — you get a toast explaining why.
-
-Drag is disabled while the workspace wizard is open, while the sidebar is collapsed, and while a slot is in **fullscreen** (exit fullscreen first, or start dragging to auto-exit).
-
-You can still **drag workspace rows** in the sidebar to reorder workspaces (separate from terminal-slot drag).
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/Bitslix/BLXCode/main/docs/images/screenshot-2026-05-18_18-10-48.png" alt="Workspace terminal grid after the agent opens two additional Claude terminal slots" />
 </p>
@@ -84,20 +68,6 @@ BLXCode injects a few environment variables into terminal sessions when needed:
 
 These values support session capture, notification hooks, and the terminal-agent context handoff feature.
 
-## Center workbench tabs
-
-Above the terminal grid, each workspace has a **tab strip** (VS Code–style):
-
-| Tab | Behavior |
-|-----|----------|
-| **Terminals** | Pinned, non-closeable. Shows the terminal grid described above. |
-| **Settings** | Opens the harness settings UI inline (command palette → **Open Settings**). One settings tab per workspace; reopening focuses the existing tab. |
-| **File preview** | Opens when you click a **file** row in Project Files (not folders). Shows UTF-8 text up to **512 KiB**; binary or non-UTF-8 files show an error. Reuses an existing tab when you open the same path again. |
-
-Switching tabs **hides** the terminal grid without unmounting it, so PTY sessions and xterm instances stay alive. Terminal focus and resize observers run only while the **Terminals** tab is active.
-
-Tab state (`center_tabs`, `center_active_tab_id`) persists per workspace in the workbench snapshot.
-
 ## Sidebar
 
 The left sidebar combines the workspace list with a resizable bottom panel for project tooling.
@@ -112,21 +82,9 @@ The left sidebar combines the workspace list with a resizable bottom panel for p
 - **Workspace list vs. bottom panel** — drag the horizontal handle between the workspace list and the combined Explorer/Git block (default **50%** of sidebar height, `blxcode_sidebar_panels_height_pct_v1`).
 - **Project Files vs. Git** — drag the inner handle between Explorer and graph (`blxcode_sidebar_explorer_height_pct_v1`, clamped 15–85%).
 
-### Workspace list
-
-Each row shows:
-
-- A **color dot** (`--workspace-color`) — unique per workspace; new workspaces rotate through **Settings → Workspace → Category colors** presets.
-- An optional **terminal count** prefix (e.g. `2`) when the workspace has more than one terminal slot.
-- The workspace **title** and a **×** close control.
-- A **total unread** badge (when agent hooks report completions) tinted with the workspace color.
-
-**Right-click** a row → **Edit workspace** to change the display name and color (preset swatches + hex picker). **Drag** rows to reorder workspaces. **Drop** a terminal slot (from the grid grip handle) onto a row to transfer or reorder terminals — see [Reorder and transfer](#reorder-and-transfer-drag--drop).
-
 ### Project Files (Explorer)
 
 - Lazy file tree for the active workspace `cwd` (sandboxed under the workspace root).
-- **Click a file** to open a **center preview tab** with the file contents (see [Center workbench tabs](#center-workbench-tabs)).
 - **Refresh** toolbar action.
 - **Show/hide hidden files** — eye toggle for dot-prefixed entries (`blxcode_sidebar_explorer_show_hidden_v1`, default off).
 - Click a folder row to expand or collapse; chevron still works without double-toggling.
@@ -178,17 +136,24 @@ Captured session titles appear on terminal chrome (for example **Test session se
 
 ## Agent completion badges
 
-When agent hooks are installed (Settings → App → Terminal hooks), each terminal CLI fires a **Stop** (or OpenCode `session.idle`) hook when a turn finishes. The hook increments an unread counter in `notifications.json`.
+When agent hooks are installed (Harness → Agent hooks), each terminal CLI fires a **Stop** (or OpenCode `session.idle`) hook when a turn finishes. The hook increments an unread counter in `notifications.json`.
 
-The workspace sidebar shows a **total unread** badge on each workspace row when any terminal in that workspace has pending completions. The badge uses the workspace’s **color**. Counts clear when you **focus** the corresponding terminal cell. A short beep plays when a task completes in a background workspace or unfocused terminal.
+The workspace sidebar shows two badges per workspace:
 
-Re-run **Install agent hooks** after upgrading BLXCode so notify hooks stay registered alongside title and session-capture hooks.
+| Badge | Meaning | Color |
+|-------|---------|-------|
+| Active | Unread count on the **focused** terminal in that workspace | Same accent as the focused terminal’s agent |
+| Total | Sum of unread counts across **all** terminals in the workspace | Orange |
+
+Unread counts clear when you **focus** the terminal cell (click or tab into it). A short beep plays when a task completes in a background workspace or unfocused terminal.
+
+Re-run **Install agent hooks** after upgrading blxcode so notify hooks are registered alongside title and session-capture hooks.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Bitslix/BLXCode/main/docs/images/screenshot-2026-05-19_00-34-22.png" alt="BLXCode workspace with resumed agent sessions, terminal titles, and a workspace notification badge tinted with the workspace color" />
+  <img src="https://raw.githubusercontent.com/Bitslix/BLXCode/main/docs/images/screenshot-2026-05-19_00-34-22.png" alt="BLXCode workspace with resumed agent sessions, terminal titles, and workspace notification badges showing active and total unread counts" />
 </p>
 
-*Example: four resumed sessions in a 2×2 grid; the **Test** workspace shows **18** total unread completions (badge uses the workspace color).*
+*Example: four resumed sessions in a 2×2 grid; the **Test** workspace shows **6** active and **18** total unread completions.*
 
 ## Embedded Browser
 
@@ -210,8 +175,7 @@ Persisted state includes:
 - Sidebar and right-panel collapsed state.
 - Right-panel width and active tab.
 - Embedded browser tabs.
-- Workspace terminal and pane layout (including slot order).
-- Per-workspace center tab strip (Terminals, settings, file previews).
+- Workspace terminal and pane layout.
 - Agent timeline and compose draft.
 
 If a saved snapshot has an unsupported schema version, BLXCode ignores it and starts with defaults rather than crashing.

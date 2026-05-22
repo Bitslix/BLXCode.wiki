@@ -17,7 +17,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 | Workspace rules and skills | [Rules And Skills](User-Rules-And-Skills) |
 | Core skills, shell/git/web tools | [Agent Harness](User-Agent-Harness) |
 | Coordinated subagents (scout/review/security) | [Subagents](User-Subagents) |
-| Tmux vs legacy shortcuts, notifications, app updates | [Keyboard Shortcuts](User-Keyboard-Shortcuts) · [Settings → App](User-Settings#app-tab) |
+| Tmux vs legacy shortcuts, notifications | [Keyboard Shortcuts](User-Keyboard-Shortcuts) |
 | Image generation mode | [Image Mode](User-Image) |
 | Providers, API keys, context, hooks | [Agent Providers](User-Agent-Providers) |
 | Voice STT/TTS | [Voice](User-Voice) |
@@ -30,7 +30,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 - [Getting Started](User-Getting-Started) — prerequisites, run BLXCode, first workspace, where data lives.
 - [Settings](User-Settings) — docked center-tab settings, API Keys, BLXCode Agent grid, Workspace, **Appearance / themes**.
 - [Appearance & Themes](User-Appearance-Themes) — theme picker, presets, persistence, exceptions.
-- [Workspaces](User-Workspaces) — creation, terminal grids, **drag & drop**, center tabs, sidebar colors, explorer, Git graph, handoff, persistence.
+- [Workspaces](User-Workspaces) — creation, terminal grids, sidebar explorer, Git graph, handoff, persistence.
 - [Memory And Tasks](User-Memory-And-Tasks) — Memory panel (Files, Graph, Search), dynamic categories, tasks, agent memory tools.
 - [Plans](User-Plans) — `.agents/plans/`, Kanban board, task syntax, Plans panel, agent tools.
 - [Rules And Skills](User-Rules-And-Skills) — expandable rule/skill cards, core vs user skills, install dialog.

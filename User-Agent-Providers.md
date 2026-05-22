@@ -82,7 +82,7 @@ Call `list_tools` for the full JSON catalog (name, server/client site, schema).
 | Tasks | `task_list`, `task_create`, `task_update`, … |
 | Plans | `plan_list`, `plan_read`, `plan_load`, `plan_context_*`, … |
 | Rules / skills | `rules_*`, `skills_*` |
-| Harness (client) | `harness.send_terminal_keys`, `harness.send_agent_context`, `harness.ask_user`, … |
+| Harness (client) | `harness.send_terminal_keys`, `harness.send_agent_context`, … |
 | Environment / shell / git (server) | `environment_detect`, `shell_exec`, `git_*`, `workspace_diff`, … |
 | Web (server, if configured) | `web_search`, `web_fetch` |
 | Subagents (server) | `subagents.run` — only on explicit user request — [Subagents guide](User-Subagents) |
@@ -117,14 +117,6 @@ sequenceDiagram
 ```
 
 The frontend polls `agent_poll_events` (not SSE). Voice turns set `voice_input`; chat turns may emit `voice_ready` for TTS. Image turns may play a short confirmation phrase when voice + TTS are enabled — [Image Mode](User-Image).
-
-## Chat UI
-
-| Feature | Description |
-|---------|-------------|
-| **Maximize chat** | Toggle in the agent header expands the message area (compact voice hero). Does not clear history. |
-| **Per-turn metrics** | Each assistant, tool, and subagent row shows `in · out · tok/s · ttft · $cost` when the provider reports usage. Session total cost appears in the chat header. |
-| **Ask user** (`harness.ask_user`) | The coordinator can pause with a multiple-choice card (2–4 options, optional multi-select and free-text “Other”). Your answer returns as a tool result and the card stays visible in the timeline. |
 
 ## Hooks For External Agents
 
