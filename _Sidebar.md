@@ -4,6 +4,7 @@
 - [[User-Agent-Providers]]
 - [[User-Appearance-Themes]]
 - [[User-Building]]
+- [[User-File-Preview]]
 - [[User-Getting-Started]]
 - [[User-Image]]
 - [[User-Keyboard-Shortcuts]]
