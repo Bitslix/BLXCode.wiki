@@ -44,7 +44,10 @@ src/workbench/
   workspace_settings_pane/    # Paths, browser, category_colors
   agent_timeline.rs           # tool_label, subagent_*_label (i18n)
   agent_panel/timeline.rs     # chat timeline (subagent UI: see subagents.md)
-src/tauri_bridge.rs           # api_keys_*, agent_web_*, agent_environment_invalidate
+  agent_panel/turn_metrics_bar/  # per-row in/out/tok/s/ttft/cost strip
+  agent_panel/ask_user_card/  # harness.ask_user multiple-choice UI
+  update_dialog/              # themed updater install dialog
+src/tauri_bridge.rs           # api_keys_*, agent_web_*, read_workspace_text_file, updater_*, workbench_rewrite_notifications_prefix
 ```
 
 ## Core skills (Better Harness)
@@ -137,17 +140,14 @@ Cache stores only the workspace path string (presence = detect completed for tha
 Persistence:
 
 - Settings envelope key `web` inside `agent_provider_settings.json` (provider enum only)
-- Secrets: keyring `BLXCode` / `agent:web:tavily` | `agent:web:brave`
+- Secrets: **Settings → API Keys** via `api_keys_apply` (keyring `BLXCode` / `agent:web:tavily` | `agent:web:brave`)
 
 Commands (`web_commands.rs`):
 
 - `agent_web_settings_get` / `agent_web_settings_save`
-- `agent_web_api_key_set` / `agent_web_api_key_delete`
 - `agent_environment_invalidate`
 
-Frontend wrappers in `tauri_bridge.rs`; UI in `harness_ui.rs` `AgentProviderPane`.
-
-`web_tools.rs` implements Tavily search; Brave may be stubbed or partial — check source before documenting provider-specific behaviour in release notes.
+Frontend wrappers in `tauri_bridge.rs`; backend choice UI in `agent_provider_pane/` (keys only under **API Keys**).
 
 ## Frontend i18n
 
@@ -155,15 +155,23 @@ Tool and web labels use `I18nKey` variants (`AgWeb*`, `AgTool*`) in all `src/i18
 
 Skills panel: `SrSkillsTabCore`, `SrSkillsTabUser`, `SrSourceCore` — see [Internationalization](Developer-I18n).
 
+## Client tool: `harness.ask_user`
+
+Registered in `tools.rs` with site `client` (CoordinatorHarness group only). Schema: `question`, optional `header` (≤12 chars), 2–4 `options`, `multiSelect`, `allowOther`. Frontend renders `TimelineItem::AskUser` in `ask_user_card/`; submission via `agent_submit_tool_result` with `{ selected, other, cancelled }`. Open rows are not persisted across reload.
+
+## Turn usage and pricing
+
+Providers emit `AgentEvent::TurnUsage` per model round and per tool execution. OpenRouter requests set `usage: { include: true }`; other paths price via `agent/pricing.rs` and catalog `ModelPricing`. Frontend accumulates session cost in `ChatUsageStats` (includes `turn_generation` for stale-event drop) and renders `TurnMetricsBar` per timeline row plus `SessionCostChip` in the chat header.
+
 ## IPC commands (harness-specific)
 
 Registered in `lib.rs`:
 
 ```text
+api_keys_status
+api_keys_apply
 agent_web_settings_get
 agent_web_settings_save
-agent_web_api_key_set
-agent_web_api_key_delete
 agent_environment_invalidate
 ```
 

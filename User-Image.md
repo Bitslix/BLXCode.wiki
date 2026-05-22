@@ -64,7 +64,7 @@ The chat timeline persists generated-image entries by their saved path, not by t
 ## Troubleshooting
 
 - **"No API key set for the image provider."** — Open Settings → Agent Provider and store a key for OpenAI or OpenRouter; image mode reuses those keys.
-- **OpenRouter returns no image.** — Pick a model whose output modality includes `image` (Settings → Image → refresh, then choose one with "image" in the id).
+- **OpenRouter returns no image.** — Pick a model whose output modality includes `image` (Settings → BLXCode Agent → Image → refresh, then choose one with "image" in the id).
 - **Image saved but not visible after reload.** — Confirm the file at the path shown under the image still exists.
 
 ## See also

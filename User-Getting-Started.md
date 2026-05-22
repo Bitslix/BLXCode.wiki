@@ -33,7 +33,7 @@ This launches the Tauri app and automatically starts Trunk using the command con
 
 On first launch, BLXCode shows the EULA gate in your detected UI language. Accepting it stores a local `blxcode_eula_v2` flag in browser local storage. Declining exits the app. BLXCode supports **14 UI locales**; see [UI Language](User-Language) to change the language or review the full list.
 
-After accepting, the workbench opens. In the desktop shell, BLXCode also creates a default sandbox folder under the app data directory so the agent always has a writable fallback workspace.
+After accepting, the workbench opens. A short **boot loading screen** (static HTML first, then phased copy while state hydrates) appears until the shell is ready. In the desktop shell, BLXCode also creates a default sandbox folder under the app data directory so the agent always has a writable fallback workspace.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Bitslix/BLXCode/main/docs/images/screenshot-2026-05-18_17-45-25.png" alt="BLXCode welcome screen with recent workspaces and keyboard shortcuts" />
@@ -53,9 +53,11 @@ Workspace layout and recent workspace state are persisted by the Tauri backend a
 
 Open **Settings** from the command palette (center tab). See [Settings](User-Settings).
 
-1. **API Keys** — add OpenRouter, Anthropic, OpenAI, and optional Tavily/Brave keys.
+1. **API Keys** — add OpenRouter, Anthropic, OpenAI, and optional Tavily/Brave/fal.ai/AWS Polly keys.
 2. **BLXCode Agent** — pick text provider, model, thinking level; configure image/voice and web-tool backend.
-3. **Workspace** — optional default project folder, sandbox root, and memory **category colors**.
+3. **Workspace** — optional default project folder, sandbox root, embedded browser URL, and memory **category colors**.
+4. **Appearance** — pick one of **20** app themes (see [Appearance & Themes](User-Appearance-Themes)).
+5. **App** — notifications, terminal hooks, optional **auto-update** check on startup.
 
 Keys use the OS keyring when available, with `BLX_*` env fallback. The agent ships **core harness skills** (built-in tool guides) — see [Agent Harness](User-Agent-Harness).
 
@@ -82,7 +84,7 @@ Opening or switching to a workspace runs `workspace_ensure_agents`, which create
 
 **Next steps:**
 
-- [Workspaces](User-Workspaces) — terminals, sidebar explorer, handoff
+- [Workspaces](User-Workspaces) — terminals, center tabs, drag & drop, sidebar explorer, handoff
 - [Memory And Tasks](User-Memory-And-Tasks) — notes, graph, categories
 - [Plans](User-Plans) — plan Markdown and plan-linked tasks
 - [Rules And Skills](User-Rules-And-Skills) — workspace rules and skills (core + user)

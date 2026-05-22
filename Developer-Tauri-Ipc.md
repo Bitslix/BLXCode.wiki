@@ -23,6 +23,8 @@ Authoritative list from `src-tauri/src/lib.rs` (grouped for navigation):
 ### App shell
 
 - `open_external_url`, `greet`, `exit_app`
+- `app_version`, `app_relaunch`
+- `updater_check`, `updater_install_start`, `updater_poll_progress` — GitHub Releases auto-updater (signed `latest.json`)
 
 ### Agent runtime
 
@@ -58,7 +60,7 @@ Authoritative list from `src-tauri/src/lib.rs` (grouped for navigation):
 
 - `git_branch`
 - `git_is_repository`, `git_commit_graph` (`git_graph` module)
-- `list_path_entries` (`fs_entries` module)
+- `list_path_entries`, **`read_workspace_text_file`** (`fs_entries` module — sandboxed UTF-8 preview, 512 KiB max)
 
 ### Hooks
 
@@ -68,7 +70,7 @@ Authoritative list from `src-tauri/src/lib.rs` (grouped for navigation):
 
 - `workbench_save_state`, `workbench_load_state`
 - `workbench_sessions_path`, `workbench_load_sessions`, `workbench_drop_sessions`, `workbench_extract_sessions_prefix`, `workbench_merge_sessions_workspace`, `workbench_prune_sessions`
-- `workbench_notifications_path`, `workbench_load_notifications`, `workbench_clear_terminal_notifications`, `workbench_prune_notifications`
+- `workbench_notifications_path`, `workbench_load_notifications`, `workbench_clear_terminal_notifications`, `workbench_prune_notifications`, **`workbench_rewrite_notifications_prefix`** (async prefix rewrite when a terminal slot moves workspaces)
 - `agent_session_exists`, `agent_latest_session_id`
 
 ### Workspace bootstrap and memory
@@ -98,7 +100,7 @@ Authoritative list from `src-tauri/src/lib.rs` (grouped for navigation):
 
 Server-side agent tools (`environment_detect`, `shell_exec`, `git_*`, `web_*`, `subagents.run`, …) run inside provider/subagent HTTP loops, not as separate Tauri commands. See [Agent Harness](Developer-Agent-Harness) and [Subagents](Developer-Subagents).
 
-Client-side agent tools (for example `memory_context_attach`, `plan_context_attach`, `harness.send_agent_context`) are registered in `src-tauri/src/agent/tools.rs` with site `client` and do not appear as Tauri commands.
+Client-side agent tools (for example `memory_context_attach`, `plan_context_attach`, `harness.send_agent_context`, **`harness.ask_user`**) are registered in `src-tauri/src/agent/tools.rs` with site `client` and do not appear as Tauri commands. Ask-user answers round-trip through `agent_submit_tool_result`.
 
 ## Command Design Guidelines
 

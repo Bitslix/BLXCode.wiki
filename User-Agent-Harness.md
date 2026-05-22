@@ -95,7 +95,9 @@ Core skill **git** has full parameter notes.
 
 ## Conversation flow
 
-Poll-based: `agent_submit_turn` → `agent_poll_events` until `Done`. Client tools (harness terminals, context attach) round-trip via `agent_submit_tool_result`.
+Poll-based: `agent_submit_turn` → `agent_poll_events` until `Done`. Client tools (harness terminals, context attach, **`harness.ask_user`**) round-trip via `agent_submit_tool_result`.
+
+Per-turn **usage metrics** (tokens, TTFT, cost) render under each timeline row; see [Agent Providers — Chat UI](User-Agent-Providers#chat-ui).
 
 ## See also
 

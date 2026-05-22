@@ -15,9 +15,12 @@ Leptos UI
 ## Frontend Entry Points
 
 - `src/main.rs`: mounts the Leptos app.
-- `src/app.rs`: sets up i18n, **ThemeService**, EULA gating, and renders `WorkbenchShell`.
+- `src/app.rs`: sets up i18n, **ThemeService**, EULA gating, boot phase, and renders `WorkbenchShell`.
+- `src/boot_loading.rs`: phased boot loading screen until workbench hydration completes.
 - `src/workbench/mod.rs`: workbench context, state hydration, auto-save, embedded browser event handling.
-- `src/workbench/state.rs`: workspace state, snapshots, workspace creation draft, layout and browser state.
+- `src/workbench/state.rs`: workspace state, snapshots, workspace creation draft, layout and browser state, **center tab strip**, terminal slot reorder/transfer.
+- `src/workbench/terminal_slot_dnd/`: terminal slot drag-and-drop (grid reorder + sidebar transfer); MIME `application/x-blxcode-terminal-slot`.
+- `src/workbench/workspace_panel.rs`: terminal grid, center tabs, file preview tabs.
 - `src/tauri_bridge.rs`: typed wrappers around Tauri `invoke()` calls.
 - `src/agent_wire.rs`: frontend mirror of backend agent protocol types.
 
@@ -40,8 +43,9 @@ The agent subsystem lives under `src-tauri/src/agent/`. See [Agent Harness](Deve
 - `state.rs`: shared event queue, busy/cancel flags, provider environment status, and conversation state.
 - `protocol.rs`: `UserTurn` and `AgentEvent` types (including subagent events).
 - `session_orchestrator.rs`: loads provider settings/key, `note_workspace_change`, dispatches the turn.
-- `openrouter.rs` / `anthropic.rs`: streaming tool-call loops via `tool_dispatch.rs`.
-- `tools.rs`: full tool registry and sandboxed `execute_server_tool`.
+- `openrouter.rs` / `anthropic.rs`: streaming tool-call loops via `tool_dispatch.rs`; emit per-round `TurnUsage` with token/cost metrics.
+- `pricing.rs`: local USD cost resolution when providers omit native cost (OpenRouter uses `usage.cost` when present).
+- `tools.rs`: full tool registry and sandboxed `execute_server_tool` (includes client tool `harness.ask_user`).
 - `system_prompt.rs`: slim shared prompt (checklist + tool name index; docs in core skills).
 
 ### Harness extensions
@@ -79,7 +83,9 @@ sequenceDiagram
   end
 ```
 
-Client-only tools (context attach, plan context, image context list) execute in the frontend; results return via `agent_submit_tool_result`.
+Client-only tools (context attach, plan context, image context list, **`harness.ask_user`**) execute in the frontend; results return via `agent_submit_tool_result`. Ask-user rows render as `TimelineItem::AskUser` in `ask_user_card/` and persist only answered/cancelled states across reload.
+
+Per-turn usage metrics render in `agent_panel/turn_metrics_bar/`; session totals in the chat header `SessionCostChip`. A monotonic `turn_generation` counter drops stale events after **Reset conversation**.
 
 ## Voice Subsystem
 
@@ -93,7 +99,17 @@ See [Voice Architecture](Developer-Voice) for the detailed flow.
 
 Workbench snapshots are serialized from frontend state and saved through backend commands. The snapshot version is defined by `WORKBENCH_SNAPSHOT_VERSION` in `src/workbench/state.rs`.
 
-The state model includes workspaces, active workspace ID, recent workspaces, sidebar/right-panel layout, browser tabs, agent timeline, and terminal pane layout.
+The state model includes workspaces (with per-row **color**), active workspace ID, recent workspaces, sidebar/right-panel layout, browser tabs, agent timeline, terminal pane layout, and **center workbench tabs** (`center_tabs`, `center_active_tab_id`).
+
+### Center tabs and file preview
+
+The workspace pane hosts a tab strip above the terminal grid. The pinned **Terminals** tab keeps PTY/xterm instances mounted but hidden when other tabs are active. Dynamic tabs include **Settings** (`SettingsDock`) and **file preview** tabs opened from the sidebar explorer.
+
+File reads use Tauri command `read_workspace_text_file` (`fs_entries.rs`): sandboxed under the workspace root, UTF-8 only, capped at 512 KiB. Frontend: `TextFilePreview` + `tauri_bridge::read_workspace_text_file`.
+
+### Terminal slot drag and drop
+
+`terminal_slot_dnd/` coordinates grid reorder (insert semantics) and cross-workspace transfer via sidebar drop targets. `WorkbenchService::transfer_terminal_slot` preserves live PTYs (`pty_preserve_on_unmount` / `attach_existing_pty` in `terminal_cell.rs`). Session resume keys and unread notification prefixes migrate asynchronously via `workbench_extract_sessions_prefix`, `workbench_merge_sessions_workspace`, and **`workbench_rewrite_notifications_prefix`**.
 
 ## Memory And Tasks
 
@@ -163,7 +179,7 @@ flowchart LR
 
 ## Sidebar Explorer And Git Graph
 
-- `src-tauri/src/fs_entries.rs` — `list_path_entries` (sandboxed directory listing for the explorer tree).
+- `src-tauri/src/fs_entries.rs` — `list_path_entries` (sandboxed directory listing for the explorer tree) and **`read_workspace_text_file`** (UTF-8 preview, 512 KiB cap).
 - `src-tauri/src/git_graph.rs` — `git_is_repository`, `git_commit_graph` (lane layout, unit-tested).
 
 Frontend: `src/workbench/sidebar_view_section/`, explorer and graph panels in the workbench sidebar.
@@ -203,6 +219,14 @@ The i18n service lives under `src/i18n/` and `src/service/`. Locale tables are R
 Themes are frontend-only. `ThemeService` (`src/workbench/theme_service.rs`) sets `html[data-theme]` from `themes/tokens.css` and persists to `localStorage`. The Appearance settings pane reads the catalog from `src/theme/catalog.rs`. JavaScript subsystems (xterm, 3D memory graph) listen for `blxcode-theme-changed` and read computed CSS variables.
 
 See [Themes](Developer-Themes) and [Theme exceptions](https://github.com/Bitslix/BLXCode/blob/main/docs/THEME_EXCEPTIONS.md).
+
+## App updates
+
+Tauri v2 updater + process plugins poll signed GitHub Releases metadata (`latest.json`). Backend commands: `app_version`, `updater_check`, `updater_install_start`, `updater_poll_progress`, `app_relaunch`. Frontend: `UpdateService`, startup banner, themed install dialog; Settings → App exposes auto-check and manual check. Linux `.deb`/`.rpm` remain manual downloads; macOS/Windows install signed updater artifacts when published.
+
+## API keys
+
+Centralized secrets live in `src-tauri/src/api_keys.rs` with Tauri commands `api_keys_status` and `api_keys_apply`. Keys use the OS keyring (`BLXCode` service accounts) with `BLX_*` env fallback; resolve order is keyring-first. Settings UI: `src/workbench/api_keys_pane/`.
 
 ## Boundaries To Preserve
 
