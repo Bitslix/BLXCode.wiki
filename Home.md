@@ -10,6 +10,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 
 | Topic | Guide |
 |-------|--------|
+| Settings (API Keys, BLXCode Agent, Workspace) | [Settings](User-Settings) |
 | Workbench, terminals, sidebar, handoff | [Workspaces](User-Workspaces) |
 | Memory, learnings, graph, categories | [Memory And Tasks](User-Memory-And-Tasks) |
 | Markdown plans and plan-linked tasks | [Plans](User-Plans) |
@@ -27,6 +28,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 ## User docs
 
 - [Getting Started](User-Getting-Started) — prerequisites, run BLXCode, first workspace, where data lives.
+- [Settings](User-Settings) — docked center-tab settings, API Keys, BLXCode Agent grid, Workspace.
 - [Workspaces](User-Workspaces) — creation, terminal grids, sidebar explorer, Git graph, handoff, persistence.
 - [Memory And Tasks](User-Memory-And-Tasks) — Memory panel (Files, Graph, Search), dynamic categories, tasks, agent memory tools.
 - [Plans](User-Plans) — `.agents/plans/`, Kanban board, task syntax, Plans panel, agent tools.

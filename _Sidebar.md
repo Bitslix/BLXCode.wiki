@@ -10,6 +10,7 @@
 - [[User-Memory-And-Tasks]]
 - [[User-Plans]]
 - [[User-Rules-And-Skills]]
+- [[User-Settings]]
 - [[User-Subagents]]
 - [[User-Troubleshooting]]
 - [[User-Voice]]
