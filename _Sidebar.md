@@ -2,6 +2,7 @@
 
 - [[User-Agent-Harness]]
 - [[User-Agent-Providers]]
+- [[User-Appearance-Themes]]
 - [[User-Building]]
 - [[User-Getting-Started]]
 - [[User-Image]]
@@ -25,6 +26,7 @@
 - [[Developer-Setup]]
 - [[Developer-Subagents]]
 - [[Developer-Tauri-Ipc]]
+- [[Developer-Themes]]
 - [[Developer-Voice]]
 
 ---

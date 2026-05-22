@@ -10,7 +10,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 
 | Topic | Guide |
 |-------|--------|
-| Settings (API Keys, BLXCode Agent, Workspace) | [Settings](User-Settings) |
+| Settings (API Keys, BLXCode Agent, Workspace, **Appearance / themes**) | [Settings](User-Settings) · [Appearance & Themes](User-Appearance-Themes) |
 | Workbench, terminals, sidebar, handoff | [Workspaces](User-Workspaces) |
 | Memory, learnings, graph, categories | [Memory And Tasks](User-Memory-And-Tasks) |
 | Markdown plans and plan-linked tasks | [Plans](User-Plans) |
@@ -28,7 +28,8 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 ## User docs
 
 - [Getting Started](User-Getting-Started) — prerequisites, run BLXCode, first workspace, where data lives.
-- [Settings](User-Settings) — docked center-tab settings, API Keys, BLXCode Agent grid, Workspace.
+- [Settings](User-Settings) — docked center-tab settings, API Keys, BLXCode Agent grid, Workspace, **Appearance / themes**.
+- [Appearance & Themes](User-Appearance-Themes) — theme picker, presets, persistence, exceptions.
 - [Workspaces](User-Workspaces) — creation, terminal grids, sidebar explorer, Git graph, handoff, persistence.
 - [Memory And Tasks](User-Memory-And-Tasks) — Memory panel (Files, Graph, Search), dynamic categories, tasks, agent memory tools.
 - [Plans](User-Plans) — `.agents/plans/`, Kanban board, task syntax, Plans panel, agent tools.
@@ -52,6 +53,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 - [Tauri IPC](Developer-Tauri-Ipc) — command registration, wrappers, command groups.
 - [Voice Architecture](Developer-Voice) — STT/TTS modules and flows.
 - [Internationalization](Developer-I18n) — locales, EULA content, translation workflow.
+- [Themes](Developer-Themes) — tokens, `ThemeService`, adding themes, lint rules.
 - [Contributing](Developer-Contributing) — code style, rules, testing, pull request checklist.
 
 ## Project principles
