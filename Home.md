@@ -32,7 +32,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 - [Settings](User-Settings) — docked center-tab settings, API Keys, BLXCode Agent grid, Workspace, **Appearance / themes**.
 - [Appearance & Themes](User-Appearance-Themes) — theme picker, presets, persistence, exceptions.
 - [Workspaces](User-Workspaces) — creation, terminal grids, sidebar explorer, Git graph, handoff, persistence.
-- [File Preview](User-File-Preview) — center-tab previews for images (incl. SVG), video, rendered Markdown, and Mermaid diagrams with a topbar showing name/path/size/mtime.
+- [File Preview](User-File-Preview) — center-tab previews for images (incl. SVG), video, rendered Markdown, syntax-highlighted source code, and Mermaid diagrams. Repository policy docs (`LICENSE`, `CONTRIBUTING`, `SECURITY`, `CHANGELOG`, …) render as Markdown with a kind-specific hero banner — with or without a `.md` extension.
 - [Memory And Tasks](User-Memory-And-Tasks) — Memory panel (Files, Graph, Search), dynamic categories, tasks, agent memory tools.
 - [Plans](User-Plans) — `.agents/plans/`, Kanban board, task syntax, Plans panel, agent tools.
 - [Rules And Skills](User-Rules-And-Skills) — expandable rule/skill cards, core vs user skills, install dialog.
