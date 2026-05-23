@@ -2,6 +2,8 @@
 
 Thank you for helping improve BLXCode. The project is young, so clear fixes, docs, small refactors, and careful issue reports all matter.
 
+**Quick links:** [CONTRIBUTING.md](https://github.com/Bitslix/BLXCode/blob/main/CONTRIBUTING.md) (repository root) · [[Developer-Setup]] · [Support](https://github.com/Bitslix/BLXCode/blob/main/SUPPORT.md)
+
 ## Before You Change Code
 
 Read the repository rules in `.agents/rules/`:
