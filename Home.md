@@ -12,6 +12,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 |-------|--------|
 | Settings (API Keys, BLXCode Agent, Workspace, **Appearance / themes**) | [Settings](User-Settings) · [Appearance & Themes](User-Appearance-Themes) |
 | Workbench, terminals, sidebar, Git diff/sync, handoff | [Workspaces](User-Workspaces) |
+| Remote workspaces over SSH (connections, terminals, file/git, resume) | [Remote (SSH)](User-Remote-Ssh) |
 | File preview (images, video, Markdown, Mermaid) | [File Preview](User-File-Preview) |
 | Memory, learnings, architecture map, graph | [Memory And Tasks](User-Memory-And-Tasks) |
 | Markdown plans and plan-linked tasks | [Plans](User-Plans) |
@@ -32,6 +33,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 - [Settings](User-Settings) — docked center-tab settings, API Keys, BLXCode Agent grid, Workspace, **Appearance / themes**.
 - [Appearance & Themes](User-Appearance-Themes) — theme picker, presets, persistence, exceptions.
 - [Workspaces](User-Workspaces) — creation, terminal grids, sidebar explorer, File Diff (stage/commit/push), Git graph (fetch/pull), handoff, persistence.
+- [Remote (SSH)](User-Remote-Ssh) — Settings → Remote connection presets (password / key / agent, encrypted secrets), creating remote workspaces, remote terminals + file/git + session resume (tmux vs keepalive).
 - [File Preview](User-File-Preview) — center-tab previews for images (incl. SVG), video, rendered Markdown, syntax-highlighted source code, and Mermaid diagrams. Repository policy docs (`LICENSE`, `CONTRIBUTING`, `SECURITY`, `CHANGELOG`, …) render as Markdown with a kind-specific hero banner — with or without a `.md` extension.
 - [Memory And Tasks](User-Memory-And-Tasks) — Memory panel (Files, Graph, Search), architecture map, dynamic categories, tasks, agent memory tools.
 - [Plans](User-Plans) — `.agents/plans/`, auto-maintained `PLANS.md` index, Kanban board, task syntax, Plans panel, agent tools.
@@ -53,6 +55,7 @@ Welcome to the BLXCode docs. User guides explain how to run and use the app; dev
 - [Agent Harness](Developer-Agent-Harness) — core skills, tool dispatch, web settings, extension guide.
 - [Subagents](Developer-Subagents) — `subagents.run`, runner, protocol, tool groups, new roles.
 - [Tauri IPC](Developer-Tauri-Ipc) — command registration, wrappers, command groups.
+- [SSH Remote Transport](Developer-Ssh-Remote) — wrapped-`ssh` terminals, persistent exec channel, fs/git remote routing, secrets, resume, teardown, russh follow-up.
 - [Voice Architecture](Developer-Voice) — STT/TTS modules and flows.
 - [Internationalization](Developer-I18n) — locales, EULA content, translation workflow.
 - [Themes](Developer-Themes) — tokens, `ThemeService`, adding themes, lint rules.
@@ -64,4 +67,4 @@ BLXCode is a local-first desktop workbench. Workspaces, terminals, memory, plans
 
 ## Release notes
 
-User-facing notes for each version live in [`docs/releases/`](releases/) (for example [`v0.3.2.md`](releases/v0.3.2.md)). They power the in-app **What's new** dialog after updates and should stay non-technical. The technical changelog remains in [`CHANGELOG.md`](https://github.com/Bitslix/BLXCode/blob/main/CHANGELOG.md) at the repository root.
+User-facing notes for each version live in [`docs/releases/`](releases/) (for example [`v0.3.3.md`](releases/v0.3.3.md)). They power the in-app **What's new** dialog after updates and should stay non-technical. The technical changelog remains in [`CHANGELOG.md`](https://github.com/Bitslix/BLXCode/blob/main/CHANGELOG.md) at the repository root.
