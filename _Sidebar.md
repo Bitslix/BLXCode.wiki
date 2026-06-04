@@ -26,6 +26,7 @@
 - [[Developer-Architecture]]
 - [[Developer-Contributing]]
 - [[Developer-I18n]]
+- [[Developer-Plugins]]
 - [[Developer-Setup]]
 - [[Developer-Ssh-Remote]]
 - [[Developer-Subagents]]
